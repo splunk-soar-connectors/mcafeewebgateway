@@ -718,7 +718,7 @@ class McafeeWebGatewayConnector(BaseConnector):
         self._base_url = f'{base_url}{"".join(url_paths)}'
 
         self._session_id = None
-        self._verify = config.get('verify_server_cert', False)
+        self._verify = config.get('verify_server_cert', True)
 
         return phantom.APP_SUCCESS
 
