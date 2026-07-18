@@ -23,6 +23,7 @@ import xmltodict
 import requests
 import json
 import re
+from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
 
@@ -443,7 +444,7 @@ class McafeeWebGatewayConnector(BaseConnector):
                     None,
                 )
 
-        endpoint = f"{endpoint}{list_id}"
+        endpoint = f"{endpoint}{quote(str(list_id), safe='')}"
 
         ret_val, found_list_data = self._make_rest_call(
             endpoint, action_result, method="get", params=params
@@ -668,7 +669,10 @@ class McafeeWebGatewayConnector(BaseConnector):
             </entry>"""
 
         # Send REST call to add entry
-        endpoint = f"list/{list_id}/entry/{entry_position}/insert"
+        endpoint = (
+            f"list/{quote(str(list_id), safe='')}/entry/"
+            f"{quote(str(entry_position), safe='')}/insert"
+        )
         ret_val, response = self._make_rest_call(
             endpoint, action_result, method="post", data=entry
         )
@@ -771,7 +775,10 @@ class McafeeWebGatewayConnector(BaseConnector):
                 return action_result.set_status(phantom.APP_ERROR, message)
 
         # make rest call
-        endpoint = f"list/{list_id}/entry/{entry_position}"
+        endpoint = (
+            f"list/{quote(str(list_id), safe='')}/entry/"
+            f"{quote(str(entry_position), safe='')}"
+        )
         ret_val, response = self._make_rest_call(
             endpoint, action_result, method="delete"
         )
