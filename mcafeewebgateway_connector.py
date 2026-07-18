@@ -16,6 +16,7 @@ import xmltodict
 import requests
 import json
 import re
+from xml.sax.saxutils import escape, quoteattr
 
 
 class RetVal(tuple):
@@ -515,34 +516,36 @@ class McafeeWebGatewayConnector(BaseConnector):
                 else:
                     config_type = 'com.scur.type.ip'
 
+            category_xml = f'''<list version="1.0.3.46"
+                mwg-version="7.8.2-26361"
+                classifier="Other"
+                systemList="false"
+                structuralList="false"
+                defaultRights="2">
+                <description></description>
+                <content>
+                    <listEntry>
+                        <entry>{escape(str(category))}</entry>
+                        <description></description>
+                    </listEntry>
+                </content>
+            </list>'''
             entry = f'''<entry>
                 <content>
                     <listEntry>
                         <complexEntry defaultRights="2">
                             <configurationProperties>
-                                <configurationProperty key="protocol" type="com.scur.type.string" encrypted="false" value="{protocol}"/>
-                                <configurationProperty key="{item_type}" type="{config_type}" encrypted="false" value="{item}"/>
+                                <configurationProperty key="protocol" type="com.scur.type.string" encrypted="false" value={quoteattr(str(protocol))}/>
+                                <configurationProperty key="{item_type}" type="{config_type}" encrypted="false" value={quoteattr(str(item))}/>
                                 <configurationProperty
                                     key="categories"
                                     type="com.scur.type.inlineList"
                                     listType="com.scur.type.category"
                                     encrypted="false"
-                                    value="&lt;list version=&quot;1.0.3.46&quot;
-                                        mwg-version=&quot;7.8.2-26361&quot;
-                                        classifier=&quot;Other&quot;
-                                        systemList=&quot;false&quot;
-                                        structuralList=&quot;false&quot;
-                                        defaultRights=&quot;2&quot;&gt;&#xa;
-                                        &lt;description&gt;&lt;/description&gt;&#xa;
-                                        &lt;content&gt;&#xa;
-                                        &lt;listEntry&gt;&#xa;
-                                        &lt;entry&gt;{category}&lt;/entry&gt;&#xa;
-                                        &lt;description&gt;&lt;/description&gt;&#xa;
-                                        &lt;/listEntry&gt;&#xa;
-                                        &lt;/content&gt;&#xa;&lt;/list&gt;"/>
+                                    value={quoteattr(category_xml)}/>
                             </configurationProperties>
                         </complexEntry>
-                        <description>{description}</description>
+                        <description>{escape(str(description))}</description>
                     </listEntry>
                 </content>
             </entry>'''
@@ -550,8 +553,8 @@ class McafeeWebGatewayConnector(BaseConnector):
             entry = f'''<entry xmlns="http://www.w3org/2011/Atom">
                 <content type="application/xml">
                     <listEntry>
-                        <entry>{item}</entry>
-                        <description>{description}</description>
+                        <entry>{escape(str(item))}</entry>
+                        <description>{escape(str(description))}</description>
                     </listEntry>
                 </content>
             </entry>'''
