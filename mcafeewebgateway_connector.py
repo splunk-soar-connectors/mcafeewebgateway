@@ -390,8 +390,6 @@ class McafeeWebGatewayConnector(BaseConnector):
             return action_result.set_status(phantom.APP_ERROR, 'Unable to get McAfee Web Gateway version number')
 
         self.save_progress('McAfee Web Gateway version: {0}'.format(response.get('entry', {}).get('content')))
-        self.debug_print(f'JSESSIONID - {self._session_id}')
-
         # Logout of MWG
         logout_error = self._logout(action_result)
         if logout_error:
