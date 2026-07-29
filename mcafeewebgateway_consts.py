@@ -1,5 +1,5 @@
 # File: mcafeewebgateway_consts.py
-# Copyright (c) 2020 Splunk Inc.
+# Copyright (c) 2020-2026 Splunk Inc.
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
@@ -11,5 +11,7 @@ TYPE_ERR_MSG = "Error occurred while connecting to the McAfee Web Gateway Server
 
 # Integer validation constants
 VALID_INTEGER_MSG = "Please provide a valid integer value in the {key}"
-NON_NEGATIVE_INTEGER_MSG = "Please provide a valid non-negative integer value in the {key}"
+NON_NEGATIVE_INTEGER_MSG = (
+    "Please provide a valid non-negative integer value in the {key}"
+)
 ENTRY_POSITION_KEY = "'entry position' action parameter"
