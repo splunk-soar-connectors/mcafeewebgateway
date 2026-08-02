@@ -19,6 +19,7 @@ from mcafeewebgateway_consts import (
     PARSE_ERR_MSG,
     VALID_INTEGER_MSG,
 )
+from mcafeewebgateway_validation import validate_endpoint_path
 import xmltodict
 import requests
 import json
@@ -263,6 +264,11 @@ class McafeeWebGatewayConnector(BaseConnector):
     def _make_rest_call(
         self, endpoint, action_result, headers=None, method="get", **kwargs
     ):
+        try:
+            validate_endpoint_path(endpoint)
+        except ValueError as exc:
+            return RetVal(action_result.set_status(phantom.APP_ERROR, str(exc)), None)
+
         auth = None
         resp_json = None
 
