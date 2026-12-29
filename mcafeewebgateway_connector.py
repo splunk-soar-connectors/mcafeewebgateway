@@ -4,13 +4,19 @@
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
 # Phantom App imports
-import phantom.app as phantom
-from phantom.base_connector import BaseConnector
-from phantom.action_result import ActionResult
-
+import json
+import re
 from contextlib import suppress
-from bs4 import BeautifulSoup
-from bs4 import UnicodeDammit
+from urllib.parse import quote
+from xml.sax.saxutils import escape, quoteattr
+
+import phantom.app as phantom
+import requests
+import xmltodict
+from bs4 import BeautifulSoup, UnicodeDammit
+from phantom.action_result import ActionResult
+from phantom.base_connector import BaseConnector
+
 from mcafeewebgateway_consts import (
     ENTRY_POSITION_KEY,
     ERR_CODE_MSG,
@@ -20,12 +26,6 @@ from mcafeewebgateway_consts import (
     VALID_INTEGER_MSG,
 )
 from mcafeewebgateway_validation import validate_endpoint_path
-import xmltodict
-import requests
-import json
-import re
-from urllib.parse import quote
-from xml.sax.saxutils import escape, quoteattr
 
 
 class RetVal(tuple):
@@ -36,7 +36,7 @@ class RetVal(tuple):
 class McafeeWebGatewayConnector(BaseConnector):
     def __init__(self):
         # Call the BaseConnector init first
-        super(McafeeWebGatewayConnector, self).__init__()
+        super().__init__()
 
         self._state = None
 
@@ -796,7 +796,7 @@ class McafeeWebGatewayConnector(BaseConnector):
         if action_id in supported_actions:
             ret_val = supported_actions[action_id](param)
         else:
-            raise ValueError("Action {0} is not supported".format(action_id))
+            raise ValueError(f"Action {action_id} is not supported")
 
         return ret_val
 
@@ -833,8 +833,9 @@ class McafeeWebGatewayConnector(BaseConnector):
 
 
 if __name__ == "__main__":
-    import pudb
     import argparse
+
+    import pudb
 
     pudb.set_trace()
 
