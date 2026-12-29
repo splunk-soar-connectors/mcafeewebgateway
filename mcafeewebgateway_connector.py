@@ -84,9 +84,7 @@ class McafeeWebGatewayConnector(BaseConnector):
             if string:
                 string = UnicodeDammit(string).unicode_markup.encode("utf-8")
         except Exception:
-            self.debug_print(
-                "Error occurred while unicode handling for the input string"
-            )
+            self.debug_print("Error occurred while unicode handling for the input string")
 
         return string
 
@@ -126,9 +124,7 @@ class McafeeWebGatewayConnector(BaseConnector):
     def _process_xml_response(self, r, action_result):
         try:
             if 200 <= r.status_code < 399:
-                return RetVal(
-                    phantom.APP_SUCCESS, xmltodict.parse(self._encode_unicode(r.text))
-                )
+                return RetVal(phantom.APP_SUCCESS, xmltodict.parse(self._encode_unicode(r.text)))
 
             else:
                 message = f"Error from server. Status Code: {r.status_code} Data from server: {r.text}".replace(
@@ -155,11 +151,9 @@ class McafeeWebGatewayConnector(BaseConnector):
         except Exception:
             error_text = "Cannot parse error details"
 
-        message = (
-            f"Status Code: {status_code}. Data from server:\n{error_text}\n".replace(
-                "{", "{{"
-            ).replace("}", "}}")
-        )
+        message = f"Status Code: {status_code}. Data from server:\n{error_text}\n".replace(
+            "{", "{{"
+        ).replace("}", "}}")
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), message)
 
@@ -181,9 +175,11 @@ class McafeeWebGatewayConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = f"Error from server. Status Code: {r.status_code} Data from server: {r.text}".replace(
-            "{", "{{"
-        ).replace("}", "}}")
+        message = (
+            f"Error from server. Status Code: {r.status_code} Data from server: {r.text}".replace(
+                "{", "{{"
+            ).replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), message)
 
@@ -206,8 +202,10 @@ class McafeeWebGatewayConnector(BaseConnector):
             return self._process_empty_response(r, action_result)
 
         # everything else is actually an error at this point
-        message = "Can't process response from server. Status Code: {0} Data from server: {1}".format(
-            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        message = (
+            "Can't process response from server. Status Code: {0} Data from server: {1}".format(
+                r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+            )
         )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), message)
@@ -245,15 +243,11 @@ class McafeeWebGatewayConnector(BaseConnector):
         """
         message = ""
         if commit:
-            ret_val, commit_response = self._make_rest_call(
-                "commit", action_result, method="post"
-            )
+            ret_val, commit_response = self._make_rest_call("commit", action_result, method="post")
             if phantom.is_fail(ret_val):
                 message += f"Unable to commit changes - Details: {commit_response}\n"
 
-        ret_val, logout_response = self._make_rest_call(
-            "logout", action_result, method="post"
-        )
+        ret_val, logout_response = self._make_rest_call("logout", action_result, method="post")
         if phantom.is_fail(ret_val):
             message += f"Could not destroy session {logout_response}"
 
@@ -261,9 +255,7 @@ class McafeeWebGatewayConnector(BaseConnector):
 
         return message
 
-    def _make_rest_call(
-        self, endpoint, action_result, headers=None, method="get", **kwargs
-    ):
+    def _make_rest_call(self, endpoint, action_result, headers=None, method="get", **kwargs):
         try:
             validate_endpoint_path(endpoint)
         except ValueError as exc:
@@ -298,35 +290,24 @@ class McafeeWebGatewayConnector(BaseConnector):
             request_func = getattr(requests, method)
         except AttributeError:
             return RetVal(
-                action_result.set_status(
-                    phantom.APP_ERROR, f"Invalid method: {method}"
-                ),
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"),
                 resp_json,
             )
 
         try:
-            r = request_func(
-                url, auth=auth, headers=headers, verify=self._verify, **kwargs
-            )
+            r = request_func(url, auth=auth, headers=headers, verify=self._verify, **kwargs)
         except requests.exceptions.InvalidSchema:
             error_message = (
-                "Error connecting to server. No connection adapters were found for %s"
-                % (url)
+                "Error connecting to server. No connection adapters were found for %s" % (url)
             )
-            return RetVal(
-                action_result.set_status(phantom.APP_ERROR, error_message), resp_json
-            )
+            return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.InvalidURL:
             error_message = "Error connecting to server. Invalid URL %s" % (url)
-            return RetVal(
-                action_result.set_status(phantom.APP_ERROR, error_message), resp_json
-            )
+            return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.RequestException as e:
             err = self._get_error_message_from_exception(e)
             return RetVal(
-                action_result.set_status(
-                    phantom.APP_ERROR, f"Error connecting to server. {err}"
-                ),
+                action_result.set_status(phantom.APP_ERROR, f"Error connecting to server. {err}"),
                 None,
             )
         except Exception as e:
@@ -383,9 +364,7 @@ class McafeeWebGatewayConnector(BaseConnector):
         if list_type != "any":
             params["type"] = list_type
 
-        ret_val, response = self._make_rest_call(
-            "list", action_result, method="get", params=params
-        )
+        ret_val, response = self._make_rest_call("list", action_result, method="get", params=params)
 
         if phantom.is_fail(ret_val):
             return RetVal(action_result.get_status(), None)
@@ -408,9 +387,7 @@ class McafeeWebGatewayConnector(BaseConnector):
                     )
                     if phantom.is_fail(ret_val):
                         return RetVal(
-                            action_result.set_status(
-                                phantom.APP_ERROR, "Could not get lists"
-                            ),
+                            action_result.set_status(phantom.APP_ERROR, "Could not get lists"),
                             None,
                         )
                     response["feed"]["entry"] += next_page["feed"]["entry"]
@@ -444,9 +421,7 @@ class McafeeWebGatewayConnector(BaseConnector):
             if not list_id:
                 self._logout(action_result)
                 return RetVal(
-                    action_result.set_status(
-                        phantom.APP_ERROR, "Could not find list by title"
-                    ),
+                    action_result.set_status(phantom.APP_ERROR, "Could not find list by title"),
                     None,
                 )
 
@@ -483,9 +458,7 @@ class McafeeWebGatewayConnector(BaseConnector):
             )
 
         self.save_progress(
-            "McAfee Web Gateway version: {0}".format(
-                response.get("entry", {}).get("content")
-            )
+            "McAfee Web Gateway version: {0}".format(response.get("entry", {}).get("content"))
         )
         # Logout of MWG
         logout_error = self._logout(action_result)
@@ -521,9 +494,7 @@ class McafeeWebGatewayConnector(BaseConnector):
         if logout_error:
             return action_result.set_status(phantom.APP_ERROR, logout_error)
 
-        return action_result.set_status(
-            phantom.APP_SUCCESS, "Successfully returned lists"
-        )
+        return action_result.set_status(phantom.APP_SUCCESS, "Successfully returned lists")
 
     def _handle_get_list(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -565,9 +536,7 @@ class McafeeWebGatewayConnector(BaseConnector):
         if logout_error:
             return action_result.set_status(phantom.APP_ERROR, logout_error)
 
-        return action_result.set_status(
-            phantom.APP_SUCCESS, "Successfully returned list"
-        )
+        return action_result.set_status(phantom.APP_SUCCESS, "Successfully returned list")
 
     def _handle_add_entry(self, param):
         """Handles all "block" actions
@@ -620,7 +589,9 @@ class McafeeWebGatewayConnector(BaseConnector):
         # Create entry XML
         if complex_entry:
             if not (category and protocol):
-                message = 'When adding a "complex entry", "category" and "protocol" must be provided'
+                message = (
+                    'When adding a "complex entry", "category" and "protocol" must be provided'
+                )
                 return action_result.set_status(phantom.APP_ERROR, message)
 
             config_type = "com.scur.type.string"
@@ -679,9 +650,7 @@ class McafeeWebGatewayConnector(BaseConnector):
             f"list/{quote(str(list_id), safe='')}/entry/"
             f"{quote(str(entry_position), safe='')}/insert"
         )
-        ret_val, response = self._make_rest_call(
-            endpoint, action_result, method="post", data=entry
-        )
+        ret_val, response = self._make_rest_call(endpoint, action_result, method="post", data=entry)
         if phantom.is_fail(ret_val):
             logout_error = self._logout(action_result)
             if logout_error:
@@ -692,9 +661,7 @@ class McafeeWebGatewayConnector(BaseConnector):
                 message = f'"{item}" is already in the requested list'
                 return action_result.set_status(phantom.APP_SUCCESS, message)
             else:
-                message = (
-                    f"Could not add entry to the list. Details - {existing_message}"
-                )
+                message = f"Could not add entry to the list. Details - {existing_message}"
                 return action_result.set_status(phantom.APP_ERROR, message)
 
         # Logout
@@ -782,20 +749,15 @@ class McafeeWebGatewayConnector(BaseConnector):
 
         # make rest call
         endpoint = (
-            f"list/{quote(str(list_id), safe='')}/entry/"
-            f"{quote(str(entry_position), safe='')}"
+            f"list/{quote(str(list_id), safe='')}/entry/{quote(str(entry_position), safe='')}"
         )
-        ret_val, response = self._make_rest_call(
-            endpoint, action_result, method="delete"
-        )
+        ret_val, response = self._make_rest_call(endpoint, action_result, method="delete")
         if phantom.is_fail(ret_val):
             logout_error = self._logout(action_result)
             if logout_error:
                 self.debug_print(logout_error)
             existing_message = action_result.get_message()
-            message = (
-                f"Could not remove entry from the list. Details - {existing_message}"
-            )
+            message = f"Could not remove entry from the list. Details - {existing_message}"
             return action_result.set_status(phantom.APP_ERROR, message)
 
         # Logout
