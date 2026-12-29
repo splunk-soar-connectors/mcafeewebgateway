@@ -202,10 +202,8 @@ class McafeeWebGatewayConnector(BaseConnector):
             return self._process_empty_response(r, action_result)
 
         # everything else is actually an error at this point
-        message = (
-            "Can't process response from server. Status Code: {0} Data from server: {1}".format(
-                r.status_code, r.text.replace("{", "{{").replace("}", "}}")
-            )
+        message = "Can't process response from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
         )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), message)
@@ -458,7 +456,7 @@ class McafeeWebGatewayConnector(BaseConnector):
             )
 
         self.save_progress(
-            "McAfee Web Gateway version: {0}".format(response.get("entry", {}).get("content"))
+            "McAfee Web Gateway version: {}".format(response.get("entry", {}).get("content"))
         )
         # Logout of MWG
         logout_error = self._logout(action_result)
