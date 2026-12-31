@@ -1,7 +1,7 @@
 # McAfee Web Gateway
 
 Publisher: Splunk Community <br>
-Connector Version: 2.0.1 <br>
+Connector Version: 2.1.0 <br>
 Product Vendor: McAfee <br>
 Product Name: McAfee Web Gateway <br>
 Minimum Product Version: 7.0.0

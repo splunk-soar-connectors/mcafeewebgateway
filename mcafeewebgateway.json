@@ -14,8 +14,8 @@
         "wheel": []
     },
     "license": "Copyright (c) 2020-2026 Splunk Inc.",
-    "app_version": "2.0.1",
-    "utctime_updated": "2026-08-04T00:11:10.157841Z",
+    "app_version": "2.1.0",
+    "utctime_updated": "2026-12-31T23:31:08.981115Z",
     "package_name": "phantom_mcafeewebgateway",
     "main_module": "mcafeewebgateway_connector.py",
     "min_phantom_version": "7.0.0",
