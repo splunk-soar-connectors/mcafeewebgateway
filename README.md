@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 2.0.1 <br>
 Product Vendor: McAfee <br>
 Product Name: McAfee Web Gateway <br>
-Minimum Product Version: 4.9.39220
+Minimum Product Version: 7.0.0
 
 This app integrates with McAfee Web Gateway to perform contain and correct actions for maintaining lists
 
